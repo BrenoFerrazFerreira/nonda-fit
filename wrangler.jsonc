@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nonda-fit",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Front (SPA) servido como Static Assets; /api/* vai para o Worker.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shape-db",
+      // Trocar pelo ID exibido em `npx wrangler d1 create shape-db` (README, passo 5).
+      "database_id": "ba837e53-38e5-49ff-a562-8c91be576479",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "ENVIRONMENT": "production",
+    "TIMEZONE": "America/Sao_Paulo"
+  },
+
+  // Etapa 9: fechamento do duelo semanal (segunda 03:05 UTC = segunda 00:05 em São Paulo)
+  "triggers": { "crons": ["5 3 * * 1"] },
+
+  "observability": { "enabled": true },
+  "upload_source_maps": true
+}

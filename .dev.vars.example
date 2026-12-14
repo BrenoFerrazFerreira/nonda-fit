@@ -1,0 +1,2 @@
+# Copie para .dev.vars (que não vai pro Git).
+ENVIRONMENT=development

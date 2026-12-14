@@ -1,0 +1,80 @@
+-- 0002_seed_catalogo.sql — catálogo global: exercícios, alimentos e conquistas.
+-- Valores nutricionais por 100 g, aproximados (TACO / rótulos médios). Conferir e ajustar se quiser.
+
+-- ===== Exercícios =====
+INSERT INTO exercicios (id, nome, grupo_principal, grupos_secundarios, tipo, membro, equipamento, dica, alternativas) VALUES
+ (1,  'Supino inclinado com halteres', 'peito', '["ombro_anterior","triceps"]', 'composto', 'superior', 'halteres + banco 30°', 'Banco a ~30°, escápulas presas, desça até alongar o peitoral.', '[14,31]'),
+ (2,  'Remada apoiada no banco (halteres)', 'costas', '["biceps","ombro_posterior"]', 'composto', 'superior', 'halteres + banco inclinado', 'Peito apoiado tira a lombar da jogada; puxe o cotovelo em direção ao quadril.', '[30,16]'),
+ (3,  'Desenvolvimento com halteres', 'ombro_anterior', '["ombro_lateral","triceps"]', 'composto', 'superior', 'halteres + banco', 'Sentado com encosto, desça até a linha da orelha.', '[32]'),
+ (4,  'Puxada frente pegada aberta', 'costas', '["biceps"]', 'composto', 'superior', 'polia alta', 'Leve a barra ao peito alto, sem jogar o tronco para trás.', '[15,28]'),
+ (5,  'Elevação lateral com halteres', 'ombro_lateral', NULL, 'isolador', 'superior', 'halteres', 'Suba até a linha do ombro, cotovelo levemente flexionado, sem balanço.', '[33]'),
+ (6,  'Tríceps na polia (corda)', 'triceps', NULL, 'isolador', 'superior', 'polia', 'Cotovelos colados ao corpo; abra a corda no final.', '[19]'),
+ (7,  'Rosca direta (barra W)', 'biceps', NULL, 'isolador', 'superior', 'barra W', 'Sem balançar o tronco; desça até estender o cotovelo.', '[20]'),
+ (8,  'Agachamento hack', 'quadriceps', '["gluteo"]', 'composto', 'inferior', 'hack machine', 'Desça o máximo que conseguir com a lombar apoiada. Bom para quem é alto.', '[29,10]'),
+ (9,  'Stiff com barra', 'posterior', '["gluteo"]', 'composto', 'inferior', 'barra', 'Quadril para trás, coluna neutra, desça até sentir o posterior alongar.', '[21]'),
+ (10, 'Leg press 45°', 'quadriceps', '["gluteo"]', 'composto', 'inferior', 'leg press', 'Pés na largura do quadril; não tire a lombar do encosto.', '[8]'),
+ (11, 'Cadeira extensora', 'quadriceps', NULL, 'isolador', 'inferior', 'máquina', 'Segure 1 s no topo. Ótima para o joelho com carga moderada.', NULL),
+ (12, 'Panturrilha em pé', 'panturrilha', NULL, 'isolador', 'inferior', 'máquina ou smith', 'Pausa de 1–2 s embaixo, alongando bem.', '[26]'),
+ (13, 'Abdominal na polia (crunch)', 'abdomen', NULL, 'isolador', 'core', 'polia alta', 'Enrole a coluna, não puxe com os braços.', '[27]'),
+ (14, 'Supino reto na máquina', 'peito', '["ombro_anterior","triceps"]', 'composto', 'superior', 'máquina', 'Estável para levar perto da falha com segurança.', '[1,31]'),
+ (15, 'Puxada pegada neutra / barra fixa', 'costas', '["biceps"]', 'composto', 'superior', 'polia ou barra fixa', 'Se fizer barra fixa e passar de 12 reps, adicione carga.', '[4,28]'),
+ (16, 'Remada baixa na polia', 'costas', '["biceps","ombro_posterior"]', 'composto', 'superior', 'polia baixa', 'Tronco firme, alongue bem à frente e puxe até o abdômen.', '[2,30]'),
+ (17, 'Crucifixo na polia / peck deck', 'peito', NULL, 'isolador', 'superior', 'polia ou peck deck', 'Foco no alongamento do peitoral, amplitude completa.', NULL),
+ (18, 'Crucifixo inverso (deltoide posterior)', 'ombro_posterior', NULL, 'isolador', 'superior', 'peck deck invertido ou polia', 'Movimento curto e controlado, sem usar o trapézio.', NULL),
+ (19, 'Tríceps francês na polia', 'triceps', NULL, 'isolador', 'superior', 'polia', 'Braços acima da cabeça: trabalha a cabeça longa alongada.', '[6]'),
+ (20, 'Rosca martelo', 'biceps', '["antebraco"]', 'isolador', 'superior', 'halteres', 'Pegada neutra; braquial e antebraço.', '[7]'),
+ (21, 'Levantamento terra romeno', 'posterior', '["gluteo"]', 'composto', 'inferior', 'barra ou halteres', 'Joelho levemente flexionado, quadril para trás.', '[9,22]'),
+ (22, 'Hip thrust', 'gluteo', '["posterior"]', 'composto', 'inferior', 'barra + banco ou máquina', 'Queixo para baixo, contraia o glúteo no topo por 1 s.', '[21]'),
+ (23, 'Agachamento búlgaro', 'quadriceps', '["gluteo","adutor"]', 'composto', 'inferior', 'halteres + banco', 'Tronco levemente inclinado. Fortalece o joelho e corrige diferenças entre pernas.', '[10]'),
+ (24, 'Mesa flexora', 'posterior', NULL, 'isolador', 'inferior', 'máquina', 'Essencial para o joelho no esporte; desça devagar.', '[34]'),
+ (25, 'Cadeira adutora', 'adutor', NULL, 'isolador', 'inferior', 'máquina', 'Amplitude completa, sem bater o peso.', NULL),
+ (26, 'Panturrilha sentado', 'panturrilha', NULL, 'isolador', 'inferior', 'máquina', 'Trabalha o sóleo; pausa embaixo.', '[12]'),
+ (27, 'Elevação de pernas / prancha', 'abdomen', NULL, 'isolador', 'core', 'barra ou solo', 'Prancha: 30–60 s. Elevação: sem balançar.', '[13]'),
+ (28, 'Puxada unilateral na polia', 'costas', NULL, 'isolador', 'superior', 'polia alta', 'Alongue bem em cima, puxe o cotovelo para o quadril.', '[4,15]'),
+ (29, 'Agachamento livre', 'quadriceps', '["gluteo","posterior"]', 'composto', 'inferior', 'barra', 'Alternativa ao hack. Para quem é alto, pés um pouco mais abertos ajudam.', '[8,10]'),
+ (30, 'Remada curvada com barra', 'costas', '["biceps","ombro_posterior"]', 'composto', 'superior', 'barra', 'Alternativa à remada apoiada; exige mais da lombar.', '[2,16]'),
+ (31, 'Supino reto com barra', 'peito', '["ombro_anterior","triceps"]', 'composto', 'superior', 'barra', 'Alternativa ao supino na máquina.', '[14,1]'),
+ (32, 'Desenvolvimento na máquina', 'ombro_anterior', '["ombro_lateral","triceps"]', 'composto', 'superior', 'máquina', 'Alternativa estável ao desenvolvimento com halteres.', '[3]'),
+ (33, 'Elevação lateral na polia', 'ombro_lateral', NULL, 'isolador', 'superior', 'polia baixa', 'Tensão constante; boa alternativa aos halteres.', '[5]'),
+ (34, 'Flexora em pé / deitada unilateral', 'posterior', NULL, 'isolador', 'inferior', 'máquina', 'Alternativa à mesa flexora.', '[24]');
+
+-- ===== Alimentos (por 100 g ou 100 ml) =====
+-- fator_cru: g no estado de compra por g pronto (para lista de compras). NULL = igual.
+INSERT INTO alimentos (id, nome, grupo, kcal_100g, proteina_100g, carbo_100g, gordura_100g, peso_unidade_g, unidade_nome, estado, fator_cru) VALUES
+ (1,  'Ovo de galinha inteiro',            'proteina',  143, 13.0,  1.6,  8.9,  50,   'ovo',  'cru',      NULL),
+ (2,  'Peito de frango grelhado',          'proteina',  159, 32.0,  0.0,  2.5,  NULL, NULL,   'cozido',   1.35),
+ (3,  'Coxa/sobrecoxa sem pele assada',    'proteina',  233, 29.2,  0.0, 12.0,  NULL, NULL,   'cozido',   1.45),
+ (4,  'Patinho moído grelhado',            'proteina',  219, 35.9,  0.0,  7.3,  NULL, NULL,   'cozido',   1.35),
+ (5,  'Sardinha em lata (drenada)',        'proteina',  285, 15.9,  0.0, 24.0,  84,   'lata', 'drenado',  NULL),
+ (6,  'Atum em lata (drenado)',            'proteina',  166, 26.2,  0.0,  6.0,  85,   'lata', 'drenado',  NULL),
+ (7,  'Whey protein concentrado',          'proteina',  400, 75.0, 10.0,  6.0,  30,   'scoop','pó',       NULL),
+ (8,  'Arroz branco cozido',               'carbo',     128,  2.5, 28.1,  0.2,  NULL, NULL,   'cozido',   0.40),
+ (9,  'Feijão carioca cozido',             'carbo',      76,  4.8, 13.6,  0.5,  NULL, NULL,   'cozido',   0.45),
+ (10, 'Aveia em flocos',                   'carbo',     394, 13.9, 66.6,  8.5,  NULL, NULL,   'cru',      NULL),
+ (11, 'Pão francês',                       'carbo',     300,  8.0, 58.6,  3.1,  50,   'pão',  'pronto',   NULL),
+ (12, 'Batata inglesa cozida',             'carbo',      52,  1.2, 11.9,  0.0,  NULL, NULL,   'cozido',   1.00),
+ (13, 'Macarrão cozido',                   'carbo',     158,  5.8, 30.9,  0.9,  NULL, NULL,   'cozido',   0.45),
+ (14, 'Mandioca cozida',                   'carbo',     125,  0.6, 30.1,  0.3,  NULL, NULL,   'cozido',   1.00),
+ (15, 'Banana prata',                      'fruta',      98,  1.3, 26.0,  0.1,  100,  'banana','crua',    1.50),
+ (16, 'Leite integral',                    'laticinio',  61,  2.9,  4.3,  3.2,  NULL, NULL,   'pronto',   NULL),
+ (17, 'Iogurte natural integral',          'laticinio',  51,  4.1,  1.9,  3.0,  170,  'pote', 'pronto',   NULL),
+ (18, 'Amendoim torrado',                  'gordura',   606, 22.5, 18.7, 54.0,  NULL, NULL,   'pronto',   NULL),
+ (19, 'Pasta de amendoim integral',        'gordura',   600, 25.0, 20.0, 50.0,  15,   'colher','pronto',  NULL),
+ (20, 'Óleo de soja',                      'gordura',   884,  0.0,  0.0,100.0,  NULL, NULL,   'pronto',   NULL),
+ (21, 'Azeite de oliva',                   'gordura',   884,  0.0,  0.0,100.0,  NULL, NULL,   'pronto',   NULL),
+ (22, 'Repolho cru',                       'vegetal',    17,  0.9,  3.9,  0.1,  NULL, NULL,   'cru',      NULL),
+ (23, 'Cenoura crua',                      'vegetal',    34,  1.3,  7.7,  0.2,  NULL, NULL,   'cru',      NULL);
+
+-- ===== Conquistas =====
+INSERT INTO conquistas (id, codigo, titulo, descricao, icone) VALUES
+ (1,  'primeiro_treino',   'De volta ao jogo',     'Concluiu o primeiro treino no app.',                     '🏁'),
+ (2,  'streak_7',          'Uma semana em chamas', '7 dias seguidos de streak.',                             '🔥'),
+ (3,  'streak_30',         'Hábito formado',       '30 dias seguidos de streak.',                            '🔥🔥'),
+ (4,  'streak_100',        'Inquebrável',          '100 dias seguidos de streak.',                           '💎'),
+ (5,  'semana_perfeita',   'Semana perfeita',      '7 dias seguidos com pontuação ≥ 70%.',                   '⭐'),
+ (6,  'pr_10',             'Colecionador de PRs',  '10 recordes pessoais.',                                  '🏆'),
+ (7,  'treinos_50',        'Cinquentão',           '50 treinos concluídos.',                                 '💪'),
+ (8,  'deload_respeitado', 'Sabe descansar',       'Fez a semana de deload inteira sem pular nem exagerar.', '🧘'),
+ (9,  'minicut_concluido', 'Secou!',               'Concluiu um mini-cut.',                                  '✂️'),
+ (10, 'duelo_3_seguidos',  'Invicto',              'Venceu 3 duelos semanais seguidos.',                     '👑'),
+ (11, 'meta_peso_ano1',    'Ano 1 completo',       'Atingiu a meta de peso do primeiro ano.',                '🎯');

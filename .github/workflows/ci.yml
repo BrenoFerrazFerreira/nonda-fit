@@ -1,0 +1,33 @@
+name: CI
+
+# Roda em todo Pull Request e em push para branches que não são a main.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # Garante que as migrações SQL aplicam do zero (D1 local, sem tocar na nuvem).
+      - name: Testar migrações no D1 local
+        run: npx wrangler d1 migrations apply shape-db --local

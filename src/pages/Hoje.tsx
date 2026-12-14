@@ -2,7 +2,8 @@ import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Hoje as HojeData } from '../../shared/types'
-import { api } from '../lib/api'
+import { useNavigate } from 'react-router'
+import { ApiError, api } from '../lib/api'
 
 function parseLocal(date: string): Date {
   const [y, m, d] = date.split('-').map(Number)
@@ -79,15 +80,46 @@ function TreinoDoDia({ data }: { data: HojeData }) {
       {dia.tipo === 'treino_ou_esporte' && (
         <p className="mt-2 text-sm text-neutral-500">Ou troque por futebol/vôlei: esporte conta como cardio.</p>
       )}
+      {t && <BotaoComecar templateId={t.id} sessao={data.sessao} />}
+    </div>
+  )
+}
+
+function BotaoComecar({ templateId, sessao }: { templateId: number; sessao: HojeData['sessao'] }) {
+  const navigate = useNavigate()
+  const [ocupado, setOcupado] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
+  const daqui = sessao && sessao.template_id === templateId ? sessao : null
+
+  async function comecar() {
+    if (daqui) return navigate(`/treino/sessao/${daqui.id}`)
+    setOcupado(true)
+    try {
+      const { id } = await api.comecarTreino(templateId)
+      navigate(`/treino/sessao/${id}`)
+    } catch (e) {
+      setErro(e instanceof ApiError ? e.message : 'Sem conexão. Tente de novo.')
+      setOcupado(false)
+    }
+  }
+
+  const label = daqui?.finalizada ? (daqui.concluida ? 'Concluído ✓ (ver)' : 'Registrado (ver)') : daqui ? 'Continuar' : 'Começar'
+  return (
+    <>
       <button
         type="button"
-        disabled
-        className="mt-4 h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white disabled:opacity-50"
+        disabled={ocupado}
+        onClick={() => void comecar()}
+        className={`mt-4 h-12 w-full rounded-xl text-base font-semibold disabled:opacity-50 ${
+          daqui?.finalizada
+            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+            : 'bg-emerald-600 text-white active:bg-emerald-700'
+        }`}
       >
-        Começar
+        {ocupado ? 'Abrindo…' : label}
       </button>
-      <p className="mt-1.5 text-center text-xs text-neutral-400">O registro do treino chega na Etapa 2.</p>
-    </div>
+      {erro && <p className="mt-1.5 text-center text-sm text-red-600">{erro}</p>}
+    </>
   )
 }
 

@@ -15,6 +15,7 @@ import {
 } from '../../shared/rules/plan'
 import type { DayType, Hoje } from '../../shared/types'
 import type { AppEnv } from '../auth'
+import { pickSessionOfDay, sessionsOfDayQuery, type SessaoHojeRow } from '../db/treino'
 
 export const hoje = new Hono<AppEnv>()
 
@@ -71,11 +72,12 @@ hoje.get('/', async (c) => {
     fase: null,
     dia: null,
     metas: null,
+    sessao: null,
   }
   if (!up?.plano_id || !up.data_inicio) return c.json(base)
 
   // 2ª ida ao banco (batch): fases do plano + dia da semana-padrão com o template.
-  const [fasesRes, diaRes] = await db.batch([
+  const [fasesRes, diaRes, sessRes] = await db.batch([
     db
       .prepare(
         `SELECT tipo, bloco, semana_inicio, semana_fim, kcal, proteina_g, gordura_g, carbo_g, series_modo,
@@ -92,9 +94,11 @@ hoje.get('/', async (c) => {
           WHERE sp.plano_id = ? AND sp.dia_semana = ?`,
       )
       .bind(up.plano_id, diaSemana),
+    sessionsOfDayQuery(db, userId, data),
   ])
   const fases = (fasesRes.results ?? []) as Phase[]
   const diaRow = ((diaRes.results ?? []) as DayRow[])[0] ?? null
+  const sess = pickSessionOfDay((sessRes.results ?? []) as SessaoHojeRow[], diaRow?.template_id ?? undefined)
 
   const semana = planWeek(up.data_inicio, data)
   const total = totalWeeks(fases)
@@ -107,6 +111,9 @@ hoje.get('/', async (c) => {
     semana,
     total_semanas: total,
     situacao,
+    sessao: sess
+      ? { id: sess.id, template_id: sess.template_id, finalizada: sess.fim != null, concluida: sess.concluida === 1 }
+      : null,
   }
 
   if (fase) {

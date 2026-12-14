@@ -1,23 +1,32 @@
-import { useEffect, useState } from 'react'
-import { api, type Health } from './lib/api'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AuthProvider, RequireAuth } from './auth/AuthProvider'
+import Layout from './components/Layout'
+import EmBreve from './pages/EmBreve'
+import Hoje from './pages/Hoje'
+import Login from './pages/Login'
 
-function App() {
-  const [health, setHealth] = useState<Health | null>(null)
-  const [erro, setErro] = useState<string | null>(null)
-
-  useEffect(() => {
-    api.health().then(setHealth).catch((e: unknown) => setErro(String(e)))
-  }, [])
-
+export default function App() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-4xl font-bold tracking-tight">nonda-fit</h1>
-      <p className="text-neutral-500">Treino, dieta e competição do casal.</p>
-      <p className="rounded-full bg-neutral-100 px-4 py-2 text-sm dark:bg-neutral-800">
-        {erro ? `API indisponível: ${erro}` : health ? (health.ok ? 'API e banco OK ✅' : 'Banco sem resposta ⚠️') : 'Verificando a API…'}
-      </p>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route
+            element={
+              <RequireAuth>
+                <Layout />
+              </RequireAuth>
+            }
+          >
+            <Route index element={<Hoje />} />
+            <Route path="treino" element={<EmBreve titulo="Treino" etapa="Etapa 2" />} />
+            <Route path="dieta" element={<EmBreve titulo="Dieta" etapa="Etapa 5" />} />
+            <Route path="progresso" element={<EmBreve titulo="Progresso" etapa="Etapa 6" />} />
+            <Route path="casal" element={<EmBreve titulo="Casal" etapa="Etapa 9" />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
-
-export default App

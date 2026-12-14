@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   addDays,
+  adjustedSeries,
   findPhase,
   isDeload,
   isMiniCut,
@@ -109,6 +110,23 @@ describe('phaseLabel / isMiniCut', () => {
   it('identifica mini-cut', () => {
     expect(isMiniCut(FASES[4])).toBe(true)
     expect(isMiniCut(FASES[3])).toBe(false)
+  })
+})
+
+describe('adjustedSeries', () => {
+  it('normal mantém as séries do template', () => {
+    expect(adjustedSeries(4, 'normal')).toBe(4)
+  })
+  it('readaptação faz 2 séries (ou menos, se o template tiver menos)', () => {
+    expect(adjustedSeries(4, 'fixo_2')).toBe(2)
+    expect(adjustedSeries(3, 'fixo_2')).toBe(2)
+    expect(adjustedSeries(1, 'fixo_2')).toBe(1)
+  })
+  it('deload faz metade, arredondando para cima, mínimo 1', () => {
+    expect(adjustedSeries(4, 'metade')).toBe(2)
+    expect(adjustedSeries(3, 'metade')).toBe(2)
+    expect(adjustedSeries(2, 'metade')).toBe(1)
+    expect(adjustedSeries(1, 'metade')).toBe(1)
   })
 })
 

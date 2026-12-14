@@ -3,6 +3,7 @@ import { csrf, requireSession, type AppEnv } from './auth'
 import { cleanupAuth } from './db/auth'
 import { me, privateAuth, publicAuth } from './routes/auth'
 import { hoje } from './routes/hoje'
+import { treino } from './routes/treino'
 
 const PUBLIC_PATHS = new Set(['/api/auth/login'])
 
@@ -18,6 +19,7 @@ app.route('/auth', publicAuth)
 app.route('/auth', privateAuth)
 app.route('/me', me)
 app.route('/hoje', hoje)
+app.route('/treino', treino)
 
 app.notFound((c) => c.json({ error: 'Rota não encontrada' }, 404))
 

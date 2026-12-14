@@ -110,6 +110,16 @@ export function phaseLabel(phase: Pick<Phase, 'tipo' | 'bloco'>): string {
 }
 
 /**
+ * Séries a fazer de um exercício conforme o modo da fase (docs/01 §2.1, docs/02 §4):
+ * readaptação = 2 séries; deload = metade arredondando para cima, mínimo 1.
+ */
+export function adjustedSeries(series: number, mode: SeriesMode): number {
+  if (mode === 'fixo_2') return Math.min(series, 2)
+  if (mode === 'metade') return Math.max(1, Math.ceil(series / 2))
+  return series
+}
+
+/**
  * Metas do dia = valores da fase + ajuste_kcal. O ajuste entra/sai só do carboidrato
  * (4 kcal por grama), docs/03 §2.
  */
